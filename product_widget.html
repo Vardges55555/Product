@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Тестовый виджет товара — Ecwid style</title>
+  <style>
+    :root{
+      --max-width:1100px;
+      --gap:24px;
+      --accent:#0b74de;
+      --muted:#6b7280;
+      --green:#10b981;
+      --orange:#f59e0b;
+      --card-bg:#ffffff;
+      --bg:#f3f4f6;
+    }
+    html,body{height:100%;margin:0;font-family:Inter, Roboto, Arial, sans-serif;background:var(--bg);color:#111827}
+    .container{max-width:var(--max-width);margin:32px auto;padding:24px}
+    .card{background:var(--card-bg);border-radius:12px;padding:20px;box-shadow:0 6px 20px rgba(15,23,42,0.06)}
+    .product{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:start}
+    /* Gallery */
+    .gallery{display:flex;flex-direction:column;gap:12px}
+    .main-img{width:100%;aspect-ratio:4/3;border-radius:8px;object-fit:cover;background:#e5e7eb}
+    .thumbs{display:flex;gap:8px}
+    .thumbs img{width:72px;height:72px;object-fit:cover;border-radius:6px;cursor:pointer;opacity:0.9;border:2px solid transparent}
+    .thumbs img.active{border-color:var(--accent);opacity:1}
+    /* Info column */
+    .info h1{font-size:22px;margin:0 0 8px}
+    .price-row{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+    .price{font-weight:700;font-size:20px;color:#111}
+    .old-price{text-decoration:line-through;color:var(--muted);font-size:14px}
+    .stock{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;font-weight:600}
+    .in{background:rgba(16,185,129,0.12);color:var(--green)}
+    .low{background:rgba(245,158,11,0.12);color:var(--orange)}
+    .out{background:rgba(107,114,128,0.08);color:var(--muted)}
+    .desc{color:var(--muted);line-height:1.5;margin:12px 0}
+    .controls{display:flex;gap:12px;align-items:center;margin-top:14px}
+    .qty{display:inline-flex;align-items:center;border:1px solid #e6e7eb;border-radius:8px;padding:6px}
+    .qty button{border:0;background:transparent;padding:8px;cursor:pointer;font-weight:700}
+    .qty input{width:56px;border:0;text-align:center;font-weight:600;font-size:15px}
+    .add-btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .meta{margin-top:18px;font-size:14px;color:var(--muted)}
+    .specs{margin-top:16px;padding-top:12px;border-top:1px dashed #e6e7eb}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+    /* Responsive */
+    @media (max-width:900px){.product{grid-template-columns:1fr;}.two-col{grid-template-columns:1fr}.thumbs img{width:56px;height:56px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="product" aria-label="Product widget">
+        <div class="gallery" id="gallery">
+          <img id="mainImage" class="main-img" src="https://picsum.photos/id/1025/1200/900" alt="Product image">
+          <div class="thumbs" id="thumbs">
+            <img src="https://picsum.photos/id/1025/400/300" data-full="https://picsum.photos/id/1025/1200/900" alt="thumb 1" class="active">
+            <img src="https://picsum.photos/id/1011/400/300" data-full="https://picsum.photos/id/1011/1200/900" alt="thumb 2">
+            <img src="https://picsum.photos/id/1005/400/300" data-full="https://picsum.photos/id/1005/1200/900" alt="thumb 3">
+          </div>
+        </div>
+
+        <div class="info">
+          <h1 id="productTitle">Суперфункциональный тестовый товар</h1>
+          <div class="price-row">
+            <div class="price" id="price">₽ 1,499.00</div>
+            <div class="old-price" id="oldPrice">₽ 1,999.00</div>
+            <div id="stockBadge" class="stock in" aria-live="polite">В наличии</div>
+          </div>
+
+          <div class="desc" id="shortDesc">
+            Лаконичное описание товара: высокое качество, экологичные материалы, идеален для тестирования виджета магазина. Вес ~ 450 г. Гарантия 1 год.
+          </div>
+
+          <div class="controls" role="group" aria-label="Purchase controls">
+            <div class="qty" aria-hidden="false">
+              <button id="decrease" aria-label="Уменьшить количество">−</button>
+              <input id="quantity" type="number" value="1" min="1" aria-label="Количество">
+              <button id="increase" aria-label="Увеличить количество">+</button>
+            </div>
+
+            <button id="addToCart" class="add-btn">Добавить в корзину</button>
+          </div>
+
+          <div class="meta" id="metaInfo">
+            <div>Артикул: <strong>TF-0001</strong></div>
+            <div style="margin-top:6px">Доставка: от 2 до 5 рабочих дней</div>
+          </div>
+
+          <div class="specs" id="specs">
+            <div class="two-col">
+              <div>
+                <strong>Описание</strong>
+                <p style="color:var(--muted);margin:6px 0 0">Развёрнутое описание товара: этот прототип демонстрирует полноценный виджет товара с галереей, управлением количеством и индикатором наличия на складе. Отлично подходит для тестов и демонстраций.</p>
+              </div>
+              <div>
+                <strong>Характеристики</strong>
+                <ul style="color:var(--muted);margin:6px 0 0;padding-left:18px">
+                  <li>Материал: композит</li>
+                  <li>Размеры: 18 × 12 × 6 см</li>
+                  <li>Вес: ~450 г</li>
+                  <li>Гарантия: 12 мес.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Simple toast / cart simulation -->
+      <div id="toast" style="position:fixed;right:24px;bottom:24px;background:#111;color:#fff;padding:12px 16px;border-radius:10px;display:none;box-shadow:0 8px 30px rgba(2,6,23,0.4)"></div>
+
+    </div>
+  </div>
+
+  <script>
+    // Product data (could be generated from admin)
+    const product = {
+      id: "TF-0001",
+      title: "Суперфункциональный тестовый товар",
+      price: 1499.00,
+      oldPrice: 1999.00,
+      currency: "₽",
+      stock: 12, // change to 0 to show out of stock
+      images: [
+        "https://picsum.photos/id/1025/1200/900",
+        "https://picsum.photos/id/1011/1200/900",
+        "https://picsum.photos/id/1005/1200/900"
+      ]
+    };
+
+    // Init UI values
+    document.getElementById('productTitle').innerText = product.title;
+    document.getElementById('price').innerText = product.currency + " " + product.price.toFixed(2);
+    document.getElementById('oldPrice').innerText = product.currency + " " + product.oldPrice.toFixed(2);
+
+    const stockBadge = document.getElementById('stockBadge');
+    function updateStockBadge(){
+      if (product.stock > 10){
+        stockBadge.className = 'stock in';
+        stockBadge.innerText = 'В наличии';
+      } else if (product.stock > 0){
+        stockBadge.className = 'stock low';
+        stockBadge.innerText = 'Осталось ' + product.stock;
+      } else {
+        stockBadge.className = 'stock out';
+        stockBadge.innerText = 'Нет в наличии';
+        document.getElementById('addToCart').disabled = true;
+        document.getElementById('addToCart').style.opacity = 0.6;
+      }
+    }
+    updateStockBadge();
+
+    // Gallery interactions
+    const mainImage = document.getElementById('mainImage');
+    const thumbs = document.querySelectorAll('.thumbs img');
+    thumbs.forEach(t => {
+      t.addEventListener('click', e => {
+        thumbs.forEach(x=>x.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+        const full = e.currentTarget.getAttribute('data-full');
+        mainImage.src = full;
+      });
+    });
+
+    // Quantity controls
+    const qtyInput = document.getElementById('quantity');
+    document.getElementById('decrease').addEventListener('click', ()=> {
+      const v = Math.max(1, parseInt(qtyInput.value || "1") - 1);
+      qtyInput.value = v;
+    });
+    document.getElementById('increase').addEventListener('click', ()=> {
+      const v = Math.min(999, parseInt(qtyInput.value || "1") + 1);
+      qtyInput.value = v;
+    });
+
+    // Add to cart simulation
+    document.getElementById('addToCart').addEventListener('click', ()=>{
+      const q = parseInt(qtyInput.value || "1");
+      if (product.stock === 0){
+        showToast("Товар отсутствует на складе");
+        return;
+      }
+      if (q > product.stock){
+        showToast("В заказе больше, чем на складе. Доступно: " + product.stock);
+        return;
+      }
+      // simulate adding to cart
+      product.stock -= q;
+      updateStockBadge();
+      showToast(q + " × " + product.title + " добавлено в корзину");
+    });
+
+    // Toast helper
+    function showToast(msg){
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.style.display = 'block';
+      t.style.opacity = 1;
+      setTimeout(()=>{ t.style.opacity = 0; t.style.display = 'none'; }, 2200);
+    }
+
+    // Accessibility: keyboard support for thumbs
+    thumbs.forEach(t => {
+      t.setAttribute('tabindex','0');
+      t.addEventListener('keypress', e => {
+        if (e.key === 'Enter' || e.key === ' ') t.click();
+      });
+    });
+
+  </script>
+</body>
+</html>
